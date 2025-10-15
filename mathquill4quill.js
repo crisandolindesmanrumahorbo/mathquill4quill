@@ -1,6 +1,6 @@
 /* eslint-env browser, commonjs */
 
-window.mathquill4quill = function(dependencies) {
+window.mathquill4quill = function (dependencies) {
   dependencies = dependencies || {};
 
   const Quill = dependencies.Quill || window.Quill;
@@ -59,10 +59,10 @@ window.mathquill4quill = function(dependencies) {
         return false;
       }
 
-      if (!quill.options.modules.formula) {
-        console.log("Formula module not enabled"); // eslint-disable-line no-console
-        return false;
-      }
+      // if (!quill.options.modules.formula) {
+      //   console.log("Formula module not enabled"); // eslint-disable-line no-console
+      //   return false;
+      // }
 
       if (!MutationObserver) {
         console.log("MutationObserver not defined"); // eslint-disable-line no-console
@@ -149,11 +149,11 @@ window.mathquill4quill = function(dependencies) {
           },
           enter() {
             saveButton.click();
-          }
+          },
         };
         const mqField = MathQuill.getInterface(2).MathField(
           mqInput,
-          mathQuillConfig
+          mathQuillConfig,
         );
 
         const cachedLatex = getCacheItem(cacheKey);
@@ -209,7 +209,7 @@ window.mathquill4quill = function(dependencies) {
 
           mqInput.remove();
           mqInput = null;
-        }
+        },
       };
     }
 
@@ -234,7 +234,7 @@ window.mathquill4quill = function(dependencies) {
         button.setAttribute("data-value", operator);
 
         katex.render(displayOperator, button, {
-          throwOnError: false
+          throwOnError: false,
         });
         button.onclick = () => {
           if (isOperatorCommand(operator)) {
@@ -259,7 +259,7 @@ window.mathquill4quill = function(dependencies) {
           container = document.createElement("div");
           applyOperatorContainerStyles(container);
 
-          operators.forEach(element => {
+          operators.forEach((element) => {
             const button = createOperatorButton(element, mqField);
             applyOperatorButtonStyles(button);
             container.appendChild(button);
@@ -274,7 +274,7 @@ window.mathquill4quill = function(dependencies) {
 
           container.remove();
           container = null;
-        }
+        },
       };
     }
 
@@ -289,7 +289,7 @@ window.mathquill4quill = function(dependencies) {
       function applyHistoryInnerContainerStyles(container) {
         container.setAttribute(
           "class",
-          "mathquill4quill-history-inner-container"
+          "mathquill4quill-history-inner-container",
         );
       }
 
@@ -312,7 +312,7 @@ window.mathquill4quill = function(dependencies) {
         button.setAttribute("type", "button");
 
         katex.render(latex, button, {
-          throwOnError: false
+          throwOnError: false,
         });
         button.onclick = () => {
           mqField.write(latex);
@@ -339,7 +339,7 @@ window.mathquill4quill = function(dependencies) {
           header.innerHTML = "Past formulas (max " + historySize + ")";
           historyDiv.appendChild(header);
 
-          history.forEach(element => {
+          history.forEach((element) => {
             const button = createHistoryButton(element, mqField);
             applyHistoryButtonStyles(button);
             if (displayDeleteButtonOnHistory) {
@@ -369,7 +369,7 @@ window.mathquill4quill = function(dependencies) {
 
           historyDiv.remove();
           historyDiv = null;
-        }
+        },
       };
     }
 
@@ -424,7 +424,7 @@ window.mathquill4quill = function(dependencies) {
 
     observer.observe(tooltip, {
       attributes: true,
-      attributeFilter: ["class", "data-mode"]
+      attributeFilter: ["class", "data-mode"],
     });
   }
 
@@ -437,7 +437,7 @@ if (typeof module !== "undefined" && module.exports) {
 
 // for backwards compatibility with prototype-based API
 if (window.Quill) {
-  window.Quill.prototype.enableMathQuillFormulaAuthoring = function(options) {
+  window.Quill.prototype.enableMathQuillFormulaAuthoring = function (options) {
     window.mathquill4quill()(this, options);
   };
 }
